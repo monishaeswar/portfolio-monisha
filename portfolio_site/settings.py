@@ -68,9 +68,9 @@ else:
     DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'monisha_portfolio',
+        'NAME': 'portfolio',
         'USER': 'root',
-        'PASSWORD': 'Monisha@219',
+        'PASSWORD': '',
         'HOST': 'localhost',
         'PORT': '3306',
     }
