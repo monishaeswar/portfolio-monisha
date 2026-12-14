@@ -1,4 +1,4 @@
-{% load static %}<!doctype html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -18,7 +18,7 @@
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         />
-        <link rel="stylesheet" href="{% static 'style.css' %}" />
+        <link rel="stylesheet" href="style.css" />
     </head>
     <body>
         <div id="progress"></div>
@@ -78,7 +78,7 @@
                                 Projects</a
                             >
                             <a
-                                href="{% static 'resume.pdf' %}"
+                                href="resume.pdf"
                                 class="btn btn-outline"
                                 download
                                 ><i class="fa-solid fa-download"></i> Download
@@ -107,7 +107,7 @@
                             <span class="initials">ME</span>
                             <!-- Replace static/images/profile.png with your own photo -->
                             <img
-                                src="{% static 'images/profile.png' %}"
+                                src="images/profile.png"
                                 alt="Monisha Eswaran"
                                 onerror="this.remove()"
                             />
@@ -398,41 +398,66 @@
                 </div>
             </section>
 
-            <!-- PROJECTS -->
-            <section id="projects" class="section reveal">
-                <div class="container">
-                    <span class="eyebrow">My work</span>
-                    <h2 class="title">
-                        Featured <span class="grad">Projects</span>
-                    </h2>
-                    <div class="projects">
-                        {% for p in projects %}
-                        <article class="card project">
-                            <div class="icon"><i class="{{ p.icon }}"></i></div>
-                            <h3>{{ p.title }}</h3>
-                            <p>{{ p.description }}</p>
-                            <div class="tags">
-                                {% for t in p.tech_list %}<span>{{ t }}</span>{%
-                                endfor %}
-                            </div>
-                            {% if p.github_url %}<a
-                                class="link"
-                                href="{{ p.github_url }}"
-                                target="_blank"
-                                rel="noopener"
-                                ><i class="fa-brands fa-github"></i> GitHub
-                                <i class="fa-solid fa-arrow-right"></i></a
-                            >{% endif %}
-                        </article>
-                        {% empty %}
-                        <p class="sub">
-                            Projects will appear here. Add them in the admin
-                            panel at /admin/.
-                        </p>
-                        {% endfor %}
+            <div class="projects">
+                <article class="card project">
+                    <div class="icon">
+                        <i class="fa-solid fa-ticket"></i>
                     </div>
-                </div>
-            </section>
+                    <h3>QR Event Ticketing System</h3>
+                    <p>
+                        A web application for event registration and QR-based
+                        ticket generation and verification.
+                    </p>
+                    <div class="tags">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>MongoDB</span>
+                        <span>Express.js</span>
+                    </div>
+                    <a class="link" href="YOUR-GITHUB-LINK" target="_blank">
+                        GitHub <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <article class="card project">
+                    <div class="icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <h3>Digital Library Portal</h3>
+                    <p>
+                        A library management application with librarian and
+                        student functionalities.
+                    </p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>Django</span>
+                        <span>MySQL</span>
+                        <span>Bootstrap</span>
+                    </div>
+                    <a class="link" href="YOUR-GITHUB-LINK" target="_blank">
+                        GitHub <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <article class="card project">
+                    <div class="icon">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3>Multi-Utility Calculator</h3>
+                    <p>
+                        A calculator application developed with a Java Spring
+                        Boot backend and MySQL database.
+                    </p>
+                    <div class="tags">
+                        <span>Java</span>
+                        <span>Spring Boot</span>
+                        <span>MySQL</span>
+                    </div>
+                    <a class="link" href="YOUR-GITHUB-LINK" target="_blank">
+                        GitHub <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+            </div>
 
             <!-- EXPERIENCE -->
             <section id="experience" class="section reveal">
@@ -541,7 +566,6 @@
                             </ul>
                         </div>
                         <form id="form" novalidate>
-                            {% csrf_token %}
                             <label
                                 >Name<input
                                     name="name"
@@ -612,6 +636,6 @@
         <a href="#home" id="top" aria-label="Back to top"
             ><i class="fa-solid fa-arrow-up"></i
         ></a>
-        <script src="{% static 'script.js' %}"></script>
+        <script src="script.js"></script>
     </body>
 </html>
